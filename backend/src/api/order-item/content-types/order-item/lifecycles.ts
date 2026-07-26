@@ -3,12 +3,19 @@ export default {
     const { data } = event.params;
     
     if (!data.unit_price && data.product) {
-      const product = await strapi.db.query('api::product.product').findOne({
-        where: { id: data.product },
-      });
+      // Maneja tanto ID directo (número) como objeto { id: number }
+      const productId = typeof data.product === 'object' 
+        ? (data.product.id || data.product.connect?.[0]?.id) 
+        : data.product;
       
-      if (product) {
-        data.unit_price = product.price;
+      if (productId) {
+        const product = await strapi.db.query('api::product.product').findOne({
+          where: { id: productId },
+        });
+        
+        if (product) {
+          data.unit_price = product.price;
+        }
       }
     }
     

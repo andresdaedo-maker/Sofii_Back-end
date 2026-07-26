@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_order_product_items",
+  "info": {
+    "displayName": "ProductItem"
+  },
+  "options": {},
+  "attributes": {
+    "product": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::product.product"
+    },
+    "quantity": {
+      "type": "integer",
+      "default": 1
+    },
+    "unit_price": {
+      "type": "decimal"
+    },
+    "subtotal": {
+      "type": "decimal"
+    }
+  },
+  "config": {}
+}

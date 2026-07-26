@@ -7,40 +7,42 @@
     "displayName": "Order"
   },
   "options": {
-    "draftAndPublish": true
+    "draftAndPublish": false
   },
   "pluginOptions": {},
   "attributes": {
-    "client_name": {
-      "type": "string"
-    },
-    "order_number": {
-      "type": "uid",
-      "targetField": "client_name"
-    },
     "due_date": {
       "type": "date"
     },
     "order_status": {
       "type": "enumeration",
+      "default": "pendiente",
       "enum": [
         "pendiente",
-        "pagando",
-        "vencido",
-        "cancelado"
+        "pagado"
       ]
     },
-    "clients": {
-      "type": "relation",
-      "relation": "oneToMany",
-      "target": "api::client.client",
-      "mappedBy": "order"
+    "total": {
+      "type": "decimal"
     },
-    "order_items": {
+    "client": {
       "type": "relation",
-      "relation": "oneToMany",
-      "target": "api::order-item.order-item",
-      "mappedBy": "order"
+      "relation": "manyToOne",
+      "target": "api::client.client",
+      "inversedBy": "orders"
+    },
+    "category": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::category.category"
+    },
+    "observaciones": {
+      "type": "text"
+    },
+    "product_items": {
+      "type": "component",
+      "component": "order.product-item",
+      "repeatable": true
     }
   }
 }

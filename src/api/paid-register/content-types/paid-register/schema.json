@@ -1,0 +1,36 @@
+{
+  "kind": "collectionType",
+  "collectionName": "paid_registers",
+  "info": {
+    "singularName": "paid-register",
+    "pluralName": "paid-registers",
+    "displayName": "PaidRegister"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "order_number": {
+      "type": "string"
+    },
+    "client_name": {
+      "type": "string"
+    },
+    "category_name": {
+      "type": "string"
+    },
+    "products": {
+      "type": "json"
+    },
+    "total": {
+      "type": "decimal"
+    },
+    "payment_date": {
+      "type": "date"
+    },
+    "observaciones": {
+      "type": "text"
+    }
+  }
+}

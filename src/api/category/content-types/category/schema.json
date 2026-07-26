@@ -14,13 +14,6 @@
     "name": {
       "type": "string"
     },
-    "type": {
-      "type": "enumeration",
-      "enum": [
-        "ingreso",
-        "egreso"
-      ]
-    },
     "description": {
       "type": "text"
     },
@@ -28,7 +21,7 @@
       "type": "relation",
       "relation": "manyToMany",
       "target": "api::product.product",
-      "inversedBy": "categories"
+      "mappedBy": "categories"
     }
   }
 }

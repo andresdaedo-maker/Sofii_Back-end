@@ -22,19 +22,14 @@
       "default": 0
     },
     "active": {
-      "type": "boolean"
-    },
-    "order_item": {
-      "type": "relation",
-      "relation": "manyToOne",
-      "target": "api::order-item.order-item",
-      "inversedBy": "products"
+      "type": "boolean",
+      "default": true
     },
     "categories": {
       "type": "relation",
       "relation": "manyToMany",
       "target": "api::category.category",
-      "mappedBy": "products"
+      "inversedBy": "products"
     }
   }
 }

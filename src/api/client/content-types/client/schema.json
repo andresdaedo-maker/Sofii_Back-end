@@ -15,7 +15,7 @@
       "type": "string",
       "required": true
     },
-    "Email": {
+    "email": {
       "type": "email"
     },
     "phone": {
@@ -24,18 +24,11 @@
     "address": {
       "type": "text"
     },
-    "client_type": {
-      "type": "enumeration",
-      "enum": [
-        "Regular",
-        "No regular"
-      ]
-    },
-    "order": {
+    "orders": {
       "type": "relation",
-      "relation": "manyToOne",
+      "relation": "oneToMany",
       "target": "api::order.order",
-      "inversedBy": "clients"
+      "mappedBy": "client"
     }
   }
 }
