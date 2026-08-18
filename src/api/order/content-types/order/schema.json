@@ -39,6 +39,23 @@
     "observaciones": {
       "type": "text"
     },
+    "payment_method": {
+      "type": "enumeration",
+      "enum": [
+        "efectivo",
+        "transferencia"
+      ]
+    },
+    "payment_provider": {
+      "type": "enumeration",
+      "enum": [
+        "nequi",
+        "daviplata",
+        "bancolombia",
+        "transfiya",
+        "otro"
+      ]
+    },
     "product_items": {
       "type": "component",
       "component": "order.product-item",

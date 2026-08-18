@@ -29,8 +29,32 @@
     "payment_date": {
       "type": "date"
     },
+    "payment_method": {
+      "type": "enumeration",
+      "enum": [
+        "efectivo",
+        "transferencia"
+      ]
+    },
+    "payment_provider": {
+      "type": "enumeration",
+      "enum": [
+        "nequi",
+        "daviplata",
+        "bancolombia",
+        "transfiya",
+        "otro"
+      ]
+    },
     "observaciones": {
       "type": "text"
+    },
+    "estado": {
+      "type": "enumeration",
+      "default": "Pagado",
+      "enum": [
+        "Pagado"
+      ]
     }
   }
 }

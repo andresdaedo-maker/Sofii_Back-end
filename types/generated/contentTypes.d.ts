@@ -525,6 +525,10 @@ export interface ApiOrderOrder extends Struct.CollectionTypeSchema {
     observaciones: Schema.Attribute.Text;
     order_status: Schema.Attribute.Enumeration<['pendiente', 'pagado']> &
       Schema.Attribute.DefaultTo<'pendiente'>;
+    payment_method: Schema.Attribute.Enumeration<['efectivo', 'transferencia']>;
+    payment_provider: Schema.Attribute.Enumeration<
+      ['nequi', 'daviplata', 'bancolombia', 'transfiya', 'otro']
+    >;
     product_items: Schema.Attribute.Component<'order.product-item', true>;
     publishedAt: Schema.Attribute.DateTime;
     total: Schema.Attribute.Decimal;
@@ -551,6 +555,8 @@ export interface ApiPaidRegisterPaidRegister
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    estado: Schema.Attribute.Enumeration<['Pagado']> &
+      Schema.Attribute.DefaultTo<'Pagado'>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -560,6 +566,10 @@ export interface ApiPaidRegisterPaidRegister
     observaciones: Schema.Attribute.Text;
     order_number: Schema.Attribute.String;
     payment_date: Schema.Attribute.Date;
+    payment_method: Schema.Attribute.Enumeration<['efectivo', 'transferencia']>;
+    payment_provider: Schema.Attribute.Enumeration<
+      ['nequi', 'daviplata', 'bancolombia', 'transfiya', 'otro']
+    >;
     products: Schema.Attribute.JSON;
     publishedAt: Schema.Attribute.DateTime;
     total: Schema.Attribute.Decimal;
@@ -1060,7 +1070,6 @@ export interface PluginUsersPermissionsUser
   };
   options: {
     draftAndPublish: false;
-    timestamps: true;
   };
   attributes: {
     blocked: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
@@ -1084,6 +1093,11 @@ export interface PluginUsersPermissionsUser
       Schema.Attribute.Private &
       Schema.Attribute.SetMinMaxLength<{
         minLength: 6;
+      }>;
+    phone: Schema.Attribute.String &
+      Schema.Attribute.Configurable &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 20;
       }>;
     provider: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
