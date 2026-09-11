@@ -14,6 +14,10 @@
     "due_date": {
       "type": "date"
     },
+    "accounting_month": {
+      "type": "string",
+      "regex": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+    },
     "order_status": {
       "type": "enumeration",
       "default": "pendiente",

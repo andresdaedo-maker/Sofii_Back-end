@@ -24,6 +24,10 @@
     "address": {
       "type": "text"
     },
+    "active": {
+      "type": "boolean",
+      "default": true
+    },
     "orders": {
       "type": "relation",
       "relation": "oneToMany",
